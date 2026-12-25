@@ -183,7 +183,7 @@ class IdleQueue extends ListQueue {
 
 const idleQueue: IdleQueue;   // global instance
 const defer: (fn: ({deadline: IdleDeadline, task: Task, queue: IdleQueue}) => unknown) => Task;
-export default IdleQueue;
+export default idleQueue;
 ```
 
 ### FrameQueue (`time-queues/FrameQueue.js`)
@@ -199,7 +199,7 @@ class FrameQueue extends ListQueue {
 }
 
 const frameQueue: FrameQueue;  // global instance
-export default FrameQueue;
+export default frameQueue;
 ```
 
 ### LimitedQueue (`time-queues/LimitedQueue.js`)
@@ -235,10 +235,12 @@ class PageWatcher extends ListQueue {
   schedule(): never;  // always throws
 }
 
-const watchStates: (queue: ListQueue, resumeStatesList?: PageState[]) => (state: PageState) => void;
-const pageWatcher: PageWatcher;  // global instance
-export default PageWatcher;
+const watchStates: (queue: MicroTaskQueue, resumeStatesList?: PageState[]) => (state: PageState) => void;
+const pageWatcher: PageWatcher;  // global instance, starts paused: call resume()
+export default pageWatcher;
 ```
+
+In a worker, `currentState` stays `'active'`: no lifecycle event reaches a worker. A hidden page's workers run at full speed. To pause a worker's queue with its page, send the state from the page with `postMessage()`, and pass it to the function that `watchStates()` returns.
 
 ### Counter (`time-queues/Counter.js`)
 

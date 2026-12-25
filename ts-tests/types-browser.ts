@@ -1,7 +1,8 @@
 import type {Task} from '../src/ListQueue.js';
 import type {FrameQueue} from '../src/FrameQueue.js';
 import type {IdleQueue} from '../src/IdleQueue.js';
-import type {PageWatcher, PageState} from '../src/PageWatcher.js';
+import type {PageWatcher, PageState, watchStates} from '../src/PageWatcher.js';
+import type {Scheduler} from '../src/Scheduler.js';
 import type {ListQueue} from '../src/ListQueue.js';
 
 // FrameQueue typing checks
@@ -68,6 +69,12 @@ const _pwEnqueue: Task = pageWatcher.enqueue((state, previousState, task, queue)
 });
 
 const _pwEnqueueInit: Task = pageWatcher.enqueue(() => {}, true);
+
+declare const _ws: typeof watchStates;
+declare const _wsScheduler: Scheduler;
+
+const _wsFrame: (state: PageState) => void = _ws(frameQueue);
+const _wsSched: (state: PageState) => void = _ws(_wsScheduler, ['active', 'passive']);
 
 // when-dom-loaded typing checks
 

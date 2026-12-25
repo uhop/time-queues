@@ -1,4 +1,5 @@
 import {ListQueue, Task} from './ListQueue.js';
+import {MicroTaskQueue} from './MicroTaskQueue.js';
 
 /**
  * A page state.
@@ -81,7 +82,7 @@ export declare class PageWatcher extends ListQueue {
  * @returns A function that can be called with the current page state.
  */
 export declare const watchStates: (
-  queue: ListQueue,
+  queue: MicroTaskQueue,
   resumeStatesList?: PageState[]
 ) => (state: PageState) => void;
 

@@ -96,11 +96,7 @@
         "fast-check": "/node_modules/fast-check/lib/fast-check.js",
         "pure-rand/distribution/uniformBigInt": "/node_modules/pure-rand/lib/esm/distribution/uniformBigInt.js",
         "pure-rand/distribution/uniformInt": "/node_modules/pure-rand/lib/esm/distribution/uniformInt.js",
-        "pure-rand/generator/congruential32": "/node_modules/pure-rand/lib/esm/generator/congruential32.js",
-        "pure-rand/generator/mersenne": "/node_modules/pure-rand/lib/esm/generator/mersenne.js",
-        "pure-rand/generator/xoroshiro128plus": "/node_modules/pure-rand/lib/esm/generator/xoroshiro128plus.js",
         "pure-rand/generator/xorshift128plus": "/node_modules/pure-rand/lib/esm/generator/xorshift128plus.js",
-        "pure-rand/utils/skipN": "/node_modules/pure-rand/lib/esm/utils/skipN.js",
         "list-toolkit/": "/node_modules/list-toolkit/src/",
         "time-queues/": "/src/"
       }
@@ -108,12 +104,12 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "fast-check": "^4.11.0",
-    "prettier": "^3.10.2",
+    "fast-check": "^5.0.1",
+    "prettier": "^3.10.3",
     "tape-six": "^1.18.1",
-    "tape-six-fast-check": "^1.0.0",
+    "tape-six-fast-check": "^1.1.0",
     "tape-six-playwright": "^1.2.2",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "dependencies": {
     "list-toolkit": "^2.4.1"

@@ -73,6 +73,11 @@ export class PageWatcher extends ListQueue {
       case 'pagehide':
         state = event.persisted ? 'frozen' : 'terminated';
         break;
+      case 'visibilitychange':
+        // also fires after pagehide, while the page is being left
+        if (state === 'frozen' || state === 'terminated') return;
+        state = getState();
+        break;
       default:
         state = getState();
         break;

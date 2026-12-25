@@ -81,6 +81,35 @@ test('PageWatcher: freeze and pagehide map to frozen/terminated', t => {
   restore();
 });
 
+test('PageWatcher: visibilitychange after pagehide keeps frozen/terminated', t => {
+  makeActive();
+  const watcher = new PageWatcher(true);
+  const states = [];
+  watcher.enqueue(state => states.push(state));
+
+  const changeVisibility = state => {
+    setVisibility(state);
+    document.dispatchEvent(new Event('visibilitychange', {bubbles: true}));
+  };
+
+  dispatchEvent(new PageTransitionEvent('pagehide', {persisted: true}));
+  changeVisibility('hidden');
+  t.equal(watcher.currentState, 'frozen', 'frozen while in the back/forward cache');
+
+  changeVisibility('visible');
+  dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}));
+  t.equal(watcher.currentState, 'active', 'active when restored');
+
+  dispatchEvent(new PageTransitionEvent('pagehide', {persisted: false}));
+  changeVisibility('hidden');
+  t.equal(watcher.currentState, 'terminated', 'terminated when unloaded');
+
+  t.deepEqual(states, ['frozen', 'active', 'terminated'], 'no hidden state in between');
+
+  watcher.pause();
+  restore();
+});
+
 test('PageWatcher: pause removes listeners, resume restores them', t => {
   makeActive();
   const watcher = new PageWatcher(true);

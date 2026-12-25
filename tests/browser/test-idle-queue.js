@@ -2,7 +2,7 @@ import test from 'tape-six';
 
 import {IdleQueue} from 'time-queues/IdleQueue.js';
 
-// WebKit ships no requestIdleCallback — the suite degrades to a recorded skip there.
+// Released Safari and WebKitGTK have no requestIdleCallback: an engine without it records a skip.
 const hasIdleCallback = typeof requestIdleCallback == 'function';
 
 if (hasIdleCallback) {
@@ -65,6 +65,6 @@ if (hasIdleCallback) {
   });
 } else {
   test('IdleQueue: skipped — this engine has no requestIdleCallback', t => {
-    t.ok(true, 'recorded skip (WebKit)');
+    t.ok(true, 'recorded skip');
   });
 }
